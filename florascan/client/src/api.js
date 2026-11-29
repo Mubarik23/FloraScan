@@ -1,9 +1,21 @@
 function resolveApiBase() {
-  const configured = import.meta.env.VITE_API_URL || "http://127.0.0.1:8787";
-  // Keep localhost vs 127.0.0.1 aligned with browser hostname so SameSite=Strict cookies work in local dev
+  const configured = import.meta.env.VITE_API_URL;
+
+  // In production (Vercel), use same-origin "" unless an external HTTPS API URL is explicitly set,
+  // so /api/* routes through vercel.json rewrites and SameSite=Strict cookies stay first-party.
+  if (
+    import.meta.env.PROD &&
+    (!configured || configured.includes("127.0.0.1") || configured.includes("localhost"))
+  ) {
+    return "";
+  }
+
+  const base = configured || "http://127.0.0.1:8787";
+
+  // Keep localhost vs 127.0.0.1 aligned with browser hostname in local dev
   if (typeof window !== "undefined") {
     try {
-      const u = new URL(configured);
+      const u = new URL(base);
       if (
         (u.hostname === "127.0.0.1" || u.hostname === "localhost") &&
         (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
@@ -15,7 +27,7 @@ function resolveApiBase() {
       // ignore invalid URL
     }
   }
-  return configured;
+  return base.replace(/\/$/, "");
 }
 
 const API = resolveApiBase();
@@ -58,7 +70,7 @@ export async function api(path, { method = "GET", body, _retried = false } = {})
     });
   } catch {
     throw new Error(
-      `Cannot connect to backend server (${API}). Please make sure your backend is running.`
+      `Cannot connect to backend server (${API || window.location.origin}). Please check that the API is deployed and reachable.`
     );
   }
 

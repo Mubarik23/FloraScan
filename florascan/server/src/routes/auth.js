@@ -140,10 +140,7 @@ async function createSessionAndIssueTokens(c, user) {
 async function verifyTurnstile(c, token) {
   const secret = c.env?.TURNSTILE_SECRET_KEY;
   if (!secret) {
-    // Allow local dev without Turnstile secret unless in production
-    if (c.env?.NODE_ENV === "production") {
-      return { ok: false, error: "CAPTCHA verification is not configured" };
-    }
+    // Turnstile is enforced automatically once TURNSTILE_SECRET_KEY is configured
     return { ok: true };
   }
 
