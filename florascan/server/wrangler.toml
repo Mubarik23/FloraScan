@@ -1,0 +1,9 @@
+name = "florascan-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# comma separated list of allowed frontends; update after deploying the frontend
+FRONTEND_URL = "http://localhost:5173"
+GEMINI_MODEL = "gemini-3.5-flash-lite"

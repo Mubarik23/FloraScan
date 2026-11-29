@@ -1,0 +1,14 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.wrangler/
+__pycache__/
+
+# Secrets & environment files (never commit!)
+.env
+.env.*
+!.env.example
+.dev.vars
+**/.env
+**/.dev.vars
+!**/.env.example

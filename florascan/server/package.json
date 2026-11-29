@@ -1,0 +1,19 @@
+{
+  "name": "florascan-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "bcryptjs": "^3.0.3",
+    "hono": "^4.7.4",
+    "mongodb": "^6.14.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "^3.114.1"
+  }
+}
