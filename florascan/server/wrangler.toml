@@ -1,6 +1,7 @@
 name = "florascan-api"
+account_id = "ec4e3204df2ea58252368c04e756af36"
 main = "src/index.js"
-compatibility_date = "2025-01-01"
+compatibility_date = "2025-09-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]

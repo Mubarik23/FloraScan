@@ -1,6 +1,6 @@
 # FloraScan 🌿 - Intelligent Plant Disease Detection & Foliar Pathology Platform
 
-**Live App**: `http://127.0.0.1:5173` | **API Server**: `http://127.0.0.1:8787`
+**Live App**: [https://flora-scan-liard.vercel.app](https://flora-scan-liard.vercel.app) | **API Server**: [https://florascan-api.mubarikbaloch887.workers.dev](https://florascan-api.mubarikbaloch887.workers.dev)
 
 ---
 
